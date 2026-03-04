@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卒業旅行 with ひかる 🌍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --dark: #1a1a2e;
+      --dark2: #16213e;
+      --accent: #e94560;
+      --text: #2d2d2d;
+      --bg: #faf8f5;
+      --london: #1e3a5f;
+      --paris: #8b4a6b;
+      --venice: #1a6b8a;
+      --rome: #8b3a2a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/hero.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(15,12,41,0.4) 0%, rgba(15,12,41,0.7) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-meta-item {
+      text-align: center;
+    }
+
+    .hero-meta-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-meta-value {
+      font-size: 0.95rem;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .hero-route {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-route-city {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-route-arrow {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,26,46,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding: 0.8rem 1rem;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      white-space: nowrap;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold);
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.1);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .section-title span {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1rem auto 0;
+    }
+
+    /* ===== OVERVIEW CARDS ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .overview-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .overview-card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .overview-card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.4rem;
+    }
+
+    .overview-card-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .overview-card-sub {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 2.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    }
+
+    @media (min-width: 768px) {
+      .timeline::before { left: 50%; transform: translateX(-50%); }
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-item {
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: 1fr 80px 1fr;
+        gap: 0;
+        align-items: start;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content { grid-column: 3; }
+      .timeline-item:nth-child(even) .timeline-date-col { grid-column: 2; }
+      .timeline-item:nth-child(even) .timeline-spacer { grid-column: 1; }
+      .timeline-item:nth-child(odd) .timeline-content { grid-column: 1; text-align: right; }
+      .timeline-item:nth-child(odd) .timeline-date-col { grid-column: 2; }
+      .timeline-item:nth-child(odd) .timeline-spacer { grid-column: 3; }
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 2.5rem;
+      top: 1rem;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-dot {
+        left: 50%;
+        transform: translateX(-50%);
+        grid-column: 2;
+        position: relative;
+        margin: 1rem auto 0;
+      }
+    }
+
+    .timeline-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s;
+    }
+
+    .timeline-content:hover { transform: translateY(-2px); }
+
+    .timeline-day-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--dark);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .timeline-spots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .timeline-spot {
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 50px;
+      color: #555;
+    }
+
+    /* ===== CITY SECTIONS ===== */
+    .city-section {
+      margin-bottom: 5rem;
+    }
+
+    .city-header {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 200px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .city-header-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .city-header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 100%);
+    }
+
+    .city-header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .city-flag {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .city-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .city-dates {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+    }
+
+    /* ===== DAY CARDS ===== */
+    .day-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .day-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .day-card-header {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .day-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .day-card-title {
+      flex: 1;
+    }
+
+    .day-card-date {
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    .day-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .day-card-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .schedule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .schedule-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .schedule-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 50px;
+      padding-top: 0.1rem;
+      font-family: monospace;
+    }
+
+    .schedule-content {
+      flex: 1;
+    }
+
+    .schedule-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .schedule-detail {
+      font-size: 0.8rem;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .schedule-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    .tag-transport { background: #e3f2fd; color: #1565c0; }
+    .tag-hotel { background: #f3e5f5; color: #6a1b9a; }
+    .tag-sightseeing { background: #e8f5e9; color: #2e7d32; }
+    .tag-food { background: #fff3e0; color: #e65100; }
+    .tag-free { background: #fce4ec; color: #c62828; }
+
+    /* ===== INFO CARDS ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .info-card-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      gap: 1rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label {
+      font-size: 0.82rem;
+      color: #888;
+      flex-shrink: 0;
+    }
+
+    .info-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      text-align: right;
+    }
+
+    /* ===== BUDGET ===== */
+    .budget-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+      border-radius: 20px;
+      padding: 2.5rem;
+      color: #fff;
+      margin-bottom: 3rem;
+    }
+
+    .budget-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .budget-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .budget-item-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.3rem;
+    }
+
+    .budget-item-amount {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .budget-total {
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .budget-total-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.3rem;
+    }
+
+    .budget-total-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ===== TIPS ===== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .tip-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .tip-card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tip-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .tip-card-text {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== MEMBERS ===== */
+    .members-section {
+      background: linear-gradient(135deg, #f8f4ef 0%, #fff 100%);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .members-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .members-grid {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .member-card {
+      text-align: center;
+    }
+
+    .member-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #e8a020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 0.75rem;
+      box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+    }
+
+    .member-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===== CITY COLOR THEMES ===== */
+    .london .day-number { background: var(--london); }
+    .paris .day-number { background: var(--paris); }
+    .venice .day-number { background: var(--venice); }
+    .rome .day-number { background: var(--rome); }
+
+    .london .city-header-bg {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/1280px-London_Skyline_%28125508655%29.jpeg');
+    }
+    .paris .city-header-bg {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014_%282%29.jpg/1280px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014_%282%29.jpg');
+    }
+    .venice .city-header-bg {
+      background-image: url('images/venice.jpg');
+    }
+    .rome .city-header-bg {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg');
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 767px) {
+      .timeline::before { display: none; }
+      .timeline-dot { display: none; }
+      .timeline-item { padding-left: 0; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== FLIGHT INFO ===== */
+    .flight-card {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 16px;
+      padding: 1.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(201,168,76,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flight-card::before {
+      content: '✈';
+      position: absolute;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 4rem;
+      opacity: 0.05;
+    }
+
+    .flight-route {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .flight-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .flight-arrow {
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,0.3);
+      position: relative;
+    }
+
+    .flight-arrow::after {
+      content: '✈';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .flight-details {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .flight-detail {
+      font-size: 0.8rem;
+    }
+
+    .flight-detail-label {
+      color: rgba(255,255,255,0.5);
+      display: block;
+      font-size: 0.7rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .flight-detail-value {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ===== HOTEL CARDS ===== */
+    .hotel-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .hotel-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .hotel-card-top {
+      height: 8px;
+    }
+
+    .hotel-card-body {
+      padding: 1.25rem;
+    }
+
+    .hotel-card-city {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.3rem;
+    }
+
+    .hotel-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .hotel-card-info {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .hotel-card-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 0.5rem;
+    }
+
+    /* ===== CHECKLIST ===== */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #444;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .checklist-icon {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight-box {
+      background: linear-gradient(135deg, #fff8ec, #fff);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .highlight-box-text {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">✈ Graduation Trip 2026</span>
+    <h1 class="hero-title">卒業旅行<br /><span>with ひかる</span></h1>
+    <p class="hero-subtitle">A journey through the heart of Europe</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">期間</span>
+        <span class="hero-meta-value">2026.3.5 — 3.15</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">日数</span>
+        <span class="hero-meta-value">10泊11日</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">メンバー</span>
+        <span class="hero-meta-value">優翔 & ひかる</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">都市数</span>
+        <span class="hero-meta-value">4都市</span>
+      </div>
+    </div>
+    <div class="hero-route">
+      <span class="hero-route-city">🇯🇵 東京</span>
+      <span class="hero-route-arrow">→</span>
+      <span class="hero-route-city">🇬🇧 ロンドン</span>
+      <span class="hero-route-arrow">→</span>
+      <span class="hero-route-city">🇫🇷 パリ</span>
+      <span class="hero-route-arrow">→</span>
+      <span class="hero-route-city">🇮🇹 ベネチア</span>
+      <span class="hero-route-arrow">→</span>
+      <span class="hero-route-city">🇮🇹 ローマ</span>
+      <span class="hero-route-arrow">→</span>
+      <span class="hero-route-city">🇯🇵 東京</span>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#overview" class="nav-link">概要</a>
+    <a href="#itinerary" class="nav-link">日程表</a>
+    <a href="#london" class="nav-link">🇬🇧 ロンドン</a>
+    <a href="#paris" class="nav-link">🇫🇷 パリ</a>
+    <a href="#venice" class="nav-link">🇮🇹 ベネチア</a>
+    <a href="#rome" class="nav-link">🏛 ローマ</a>
+    <a href="#hotels" class="nav-link">ホテル</a>
+    <a href="#flights" class="nav-link">フライト</a>
+    <a href="#budget" class="nav-link">予算</a>
+    <a href="#tips" class="nav-link">旅のコツ</a>
+  </div>
+</nav>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Overview</span>
+      <h2 class="section-title">旅行の<span>概要</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="overview-grid fade-in">
+      <div class="overview-card">
+        <span class="overview-card-icon">📅</span>
+        <div class="overview-card-label">出発日</div>
+        <div class="overview-card-value">3月5日（木）</div>
+        <div class="overview-card-sub">成田空港 発</div>
+      </div>
+      <div class="overview-card">
+        <span class="overview-card-icon">🏠</span>
+        <div class="overview-card-label">帰国日</div>
+        <div class="overview-card-value">3月15日（日）</div>
+        <div class="overview-card-sub">成田空港 着</div>
+      </div>
+      <div class="overview-card">
+        <span class="overview-card-icon">🌍</span>
+        <div class="overview-card-label">訪問都市</div>
+        <div class="overview-card-value">4都市</div>
+        <div class="overview-card-sub">ロンドン・パリ・ベネチア・ローマ</div>
+      </div>
+      <div class="overview-card">
+        <span class="overview-card-icon">👥</span>
+        <div class="overview-card-label">メンバー</div>
+        <div class="overview-card-value">2名</div>
+        <div class="overview-card-sub">YUTO & HIKARU</div>
+      </div>
+      <div class="overview-card">
+        <span class="overview-card-icon">✈️</span>
+        <div class="overview-card-label">フライト数</div>
+        <div class="overview-card-value">5フライト</div>
+        <div class="overview-card-sub">往路・復路含む</div>
+      </div>
+      <div class="overview-card">
+        <span class="overview-card-icon">🏨</span>
+        <div class="overview-card-label">宿泊数</div>
+        <div class="overview-card-value">10泊</div>
+        <div class="overview-card-sub">4ホテル利用</div>
+      </div>
+    </div>
+
+    <!-- Members -->
+    <div class="members-section fade-in">
+      <h3 class="members-title">旅のメンバー</h3>
+      <div class="members-grid">
+        <div class="member-card">
+          <div class="member-avatar">✈</div>
+          <div class="member-name">YUTO WADA（優翔）</div>
+          <div class="member-role">航空券担当 / 旅程管理</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">🏨</div>
+          <div class="member-name">HIKARU ABE（ひかる）</div>
+          <div class="member-role">ホテル担当 / しおり制作</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ITINERARY ===== -->
+<section id="itinerary" style="background: linear-gradient(180deg, #f8f4ef 0%, #faf8f5 100%); padding: 4rem 0;">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Itinerary</span>
+      <h2 class="section-title">全体<span>日程表</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table style="width:100%; border-collapse: collapse; background:#fff; border-radius:16px; overflow:hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+        <thead>
+          <tr style="background: var(--dark); color:#fff;">
+            <th style="padding:1rem; text-align:left; font-size:0.8rem; letter-spacing:0.1em;">日</th>
+            <th style="padding:1rem; text-align:left; font-size:0.8rem; letter-spacing:0.1em;">日付</th>
+            <th style="padding:1rem; text-align:left; font-size:0.8rem; letter-spacing:0.1em;">都市</th>
+            <th style="padding:1rem; text-align:left; font-size:0.8rem; letter-spacing:0.1em;">主な予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">1日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/5（木）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e3f2fd;color:#1565c0;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇬🇧 ロンドン</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">成田出発 → ロンドン・ヒースロー着 → ホテルチェックイン</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:#fafafa;">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">2日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/6（金）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e3f2fd;color:#1565c0;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇬🇧 ロンドン</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">大英博物館 → ウエストミンスター寺院 → バッキンガム宮殿 → ロンドン・アイ</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">3日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/7（土）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e3f2fd;color:#1565c0;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇬🇧 ロンドン</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">自然史博物館 → ユーロスター乗車 → パリ到着</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:#fafafa;">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">4日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/8（日）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#fce4ec;color:#c62828;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇫🇷 パリ</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">エッフェル塔 → ルーブル美術館 → シャンゼリゼ通り → 凱旋門</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">5日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/9（月）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#fce4ec;color:#c62828;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇫🇷 パリ</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">ベルサイユ宮殿 → オペラ・ガルニエ → コインランドリー</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:#fafafa;">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">6日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/10（火）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e0f7fa;color:#006064;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇮🇹 ベネチア</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">パリ発 → ベネチア着 → サン・マルコ広場 → サン・マルコ寺院</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">7日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/11（水）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#fbe9e7;color:#bf360c;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🏛 ローマ</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">ベネチア発 → ローマ着 → フォンタナ・デル・モーゼ → トレビの泉 → スペイン広場 → カプチン派修道会博物館</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:#fafafa;">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">8日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/12（木）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#fbe9e7;color:#bf360c;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🏛 ローマ</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">バチカン美術館 → システィーナ礼拝堂 → ネクロポリス → サン・ピエトロ大聖堂</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">9日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/13（金）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#fbe9e7;color:#bf360c;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🏛 ローマ</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">コロッセオ → フォロ・ロマーノ → パラティーノの丘 → 真実の口 → ローマ発</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:#fafafa;">
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">10日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/14（土）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e8f5e9;color:#1b5e20;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">✈ 移動日</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">ローマ → 北京 → 香港（乗継）</td>
+          </tr>
+          <tr>
+            <td style="padding:0.9rem 1rem; font-weight:700; color:var(--gold);">11日目</td>
+            <td style="padding:0.9rem 1rem; font-size:0.88rem;">3/15（日）</td>
+            <td style="padding:0.9rem 1rem;"><span style="background:#e8f5e9;color:#1b5e20;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.78rem;font-weight:600;">🇯🇵 帰国</span></td>
+            <td style="padding:0.9rem 1rem; font-size:0.85rem;">香港 → 成田空港 着（07:10）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LONDON ===== -->
+<section id="london">
+  <div class="section">
+    <div class="city-section london fade-in">
+      <div class="city-header">
+        <div class="city-header-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/1280px-London_Skyline_%28125508655%29.jpeg');"></div>
+        <div class="city-header-overlay"></div>
+        <div class="city-header-content">
+          <div class="city-flag">🇬🇧</div>
+          <div class="city-name">London</div>
+          <div class="city-dates">3月5日（木）〜 3月7日（土）　2泊3日</div>
+        </div>
+      </div>
+
+      <div class="day-cards">
+        <!-- Day 1 -->
+        <div class="day-card london">
+          <div class="day-card-header">
+            <div class="day-number">1</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月5日（木）</div>
+              <div class="day-card-name">ロンドン到着日</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">13:25</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">✈ 成田空港 出発</div>
+                  <div class="schedule-detail">British Airways BA5（JL共同運航）/ 予約番号：KCXPXF<br>座席：優翔 31A / ひかる 31B</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">フライト</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">17:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🛬 ヒースロー空港 到着</div>
+                  <div class="schedule-detail">入国審査 → 荷物受取 → 市内へ移動（エリザベス線 約30分）</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">移動</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">19:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏨 ホテルチェックイン</div>
+                  <div class="schedule-detail">ビクトリア駅周辺のホテル</div>
+                  <div class="schedule-tags"><span class="tag tag-hotel">宿泊</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-card london">
+          <div class="day-card-header">
+            <div class="day-number">2</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月6日（金）</div>
+              <div class="day-card-name">ロンドン観光1日目</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏛 大英博物館</div>
+                  <div class="schedule-detail">世界最大級の博物館。ロゼッタストーン、エジプトのミイラなど必見。入場無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">13:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">⛪ ウエストミンスター寺院</div>
+                  <div class="schedule-detail">英国王室の戴冠式が行われる歴史的大聖堂。入場料あり。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏰 バッキンガム宮殿</div>
+                  <div class="schedule-detail">英国王室の宮殿。衛兵交代式（タイミングが合えば）も見どころ。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">外観無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">17:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🎡 ロンドン・アイ</div>
+                  <div class="schedule-detail">テムズ川沿いの大観覧車。ロンドン市内を一望できる絶景スポット。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-card london">
+          <div class="day-card-header">
+            <div class="day-number">3</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月7日（土）</div>
+              <div class="day-card-name">ロンドン → パリ移動日</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🦕 自然史博物館</div>
+                  <div class="schedule-detail">恐竜の骨格標本や地球の歴史を学べる博物館。入場無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:31</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🚄 ユーロスター 出発</div>
+                  <div class="schedule-detail">ロンドン・セント・パンクラス駅 → パリ・北駅<br>便名：9038 / 所要時間：約2時間15分<br>座席：優翔 6C / ひかる 6D</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">ユーロスター</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">18:47</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🗼 パリ・北駅 到着</div>
+                  <div class="schedule-detail">パリ到着 → ホテルへ移動</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">移動</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARIS ===== -->
+<section id="paris" style="background: linear-gradient(180deg, #fdf5f8 0%, #faf8f5 100%); padding: 4rem 0;">
+  <div class="section">
+    <div class="city-section paris fade-in">
+      <div class="city-header">
+        <div class="city-header-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014_%282%29.jpg/1280px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_août_2014_%282%29.jpg');"></div>
+        <div class="city-header-overlay"></div>
+        <div class="city-header-content">
+          <div class="city-flag">🇫🇷</div>
+          <div class="city-name">Paris</div>
+          <div class="city-dates">3月7日（土）〜 3月10日（火）　3泊4日</div>
+        </div>
+      </div>
+
+      <div class="day-cards">
+        <!-- Day 4 -->
+        <div class="day-card paris">
+          <div class="day-card-header">
+            <div class="day-number">4</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月8日（日）</div>
+              <div class="day-card-name">パリ観光1日目</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🗼 エッフェル塔</div>
+                  <div class="schedule-detail">パリのシンボル。高さ330m。展望台からの眺めは圧巻。事前予約推奨。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">13:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🎨 ルーブル美術館</div>
+                  <div class="schedule-detail">世界最大の美術館。モナリザ、ミロのヴィーナスなど必見。事前予約必須。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">17:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🛍 シャンゼリゼ通り → 凱旋門</div>
+                  <div class="schedule-detail">パリ最大の目抜き通りを散策。凱旋門の頂上からの眺めも必見。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="day-card paris">
+          <div class="day-card-header">
+            <div class="day-number">5</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月9日（月）</div>
+              <div class="day-card-name">パリ観光2日目</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏰 ベルサイユ宮殿</div>
+                  <div class="schedule-detail">フランス王室の豪華絢爛な宮殿と庭園。パリから電車で約40分。事前予約推奨。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">16:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🎭 オペラ・ガルニエ</div>
+                  <div class="schedule-detail">豪華なバロック様式のオペラ座。内部見学可能（要チケット）。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">19:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">👚 コインランドリー</div>
+                  <div class="schedule-detail">Ma Pince à Linge（ホテルから徒歩8分）<br>住所：34, rue de Turin, 75008 Paris / 営業：7h〜22h</div>
+                  <div class="schedule-tags"><span class="tag tag-free">洗濯</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box fade-in" style="margin-top:1.5rem;">
+        <div class="highlight-box-title">🚇 パリの交通について</div>
+        <div class="highlight-box-text">
+          パリの地下鉄（Métro）はNavigoカードが便利。iPhoneのウォレットにも登録可能。空港↔市内はRER B線（€11.80）が最安。<strong>Citymapper</strong>アプリを入れておくと乗り換えがスムーズ。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VENICE ===== -->
+<section id="venice">
+  <div class="section">
+    <div class="city-section venice fade-in">
+      <div class="city-header">
+        <div class="city-header-bg" style="background-image: url('images/venice.jpg');"></div>
+        <div class="city-header-overlay"></div>
+        <div class="city-header-content">
+          <div class="city-flag">🇮🇹</div>
+          <div class="city-name">Venezia</div>
+          <div class="city-dates">3月10日（火）　1泊2日</div>
+        </div>
+      </div>
+
+      <div class="day-cards">
+        <!-- Day 6 -->
+        <div class="day-card venice">
+          <div class="day-card-header">
+            <div class="day-number">6</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月10日（火）</div>
+              <div class="day-card-name">パリ → ベネチア移動 & 観光</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">08:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🚶 ホテル → サン・ラザール駅</div>
+                  <div class="schedule-detail">徒歩2分でサン・ラザール駅へ。Métro 14号線でオルリー空港へ。</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">移動</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">11:20</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">✈ EasyJet EJU4010 出発</div>
+                  <div class="schedule-detail">パリ・オルリー空港（ORY1）→ ヴェネツィア・マルコポーロ空港<br>予約番号：KBRH4Q5 / 座席：18C（優翔）・18B（ひかる）</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">フライト</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">12:55</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🛬 マルコポーロ空港 到着</div>
+                  <div class="schedule-detail">ATVOバスでローマ広場へ（約20分 / €10〜11）。その後ホテルへ徒歩25分。</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">移動</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏨 Hotel Rialto チェックイン</div>
+                  <div class="schedule-detail">Riva del Ferro, 5149, Venezia / 予約番号：1681867218<br>Economy Room with Semi-Double Bed / 朝食・WiFi付き</div>
+                  <div class="schedule-tags"><span class="tag tag-hotel">宿泊</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:10</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏛 サン・マルコ広場 & 鐘楼</div>
+                  <div class="schedule-detail">「ヨーロッパの応接間」と称される歴史的広場。鐘楼（高さ98.6m）からの眺めは絶景。広場入場無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">16:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">⛪ サン・マルコ寺院</div>
+                  <div class="schedule-detail">ビザンティン様式の大聖堂。約8,000㎡の黄金のモザイク画が圧巻。入場料€15。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROME ===== -->
+<section id="rome" style="background: linear-gradient(180deg, #fdf2ef 0%, #faf8f5 100%); padding: 4rem 0;">
+  <div class="section">
+    <div class="city-section rome fade-in">
+      <div class="city-header">
+        <div class="city-header-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg');"></div>
+        <div class="city-header-overlay"></div>
+        <div class="city-header-content">
+          <div class="city-flag">🇮🇹</div>
+          <div class="city-name">Roma</div>
+          <div class="city-dates">3月11日（水）〜 3月13日（金）　2泊3日</div>
+        </div>
+      </div>
+
+      <div class="day-cards">
+        <!-- Day 7 -->
+        <div class="day-card rome">
+          <div class="day-card-header">
+            <div class="day-number">7</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月11日（水）</div>
+              <div class="day-card-name">ローマ観光1日目</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">13:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">⛲ フォンタナ・デル・モーゼ（モーゼの噴水）</div>
+                  <div class="schedule-detail">1587年完成のバロック様式の噴水。モーゼの奇跡を表現した壮大な記念碑。無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">14:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">💧 トレビの泉</div>
+                  <div class="schedule-detail">ローマ最大のバロック様式の噴水。コインを投げると再びローマに戻れる伝説あり。無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏛 スペイン広場</div>
+                  <div class="schedule-detail">映画「ローマの休日」の舞台。135段のスペイン階段が有名。飲食・着席禁止（罰金あり）。無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">16:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">💀 カプチン派修道会博物館</div>
+                  <div class="schedule-detail">約4,000体の修道士の遺骨で装飾された5つの礼拝堂。「メメント・モリ」の世界観。入場料€10（オーディオガイド込み）。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Day 8 -->
+        <div class="day-card rome">
+          <div class="day-card-header">
+            <div class="day-number">8</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月12日（木）</div>
+              <div class="day-card-name">バチカン市国 終日観光</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">09:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🎨 バチカン美術館 & システィーナ礼拝堂</div>
+                  <div class="schedule-detail">ミケランジェロの「天地創造」が描かれたシスティーナ礼拝堂は必見。世界最大級の美術館コレクション。滞在約3.5時間。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">12:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🍝 ランチ（バチカン周辺）</div>
+                  <div class="schedule-detail">バチカン周辺のカフェやレストランで本場イタリア料理を。</div>
+                  <div class="schedule-tags"><span class="tag tag-food">食事</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">14:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">⚰ ネクロポリス（バチカン地下墓地）</div>
+                  <div class="schedule-detail">聖ペテロの墓があるとされるバチカンの地下墓地。公式ガイドツアー参加必須。滞在約1.5時間。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">⛪ サン・ピエトロ大聖堂</div>
+                  <div class="schedule-detail">世界最大のキリスト教聖堂。クーポラ（展望台）に登ると絶景。入場無料（クーポラは有料）。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Day 9 -->
+        <div class="day-card rome">
+          <div class="day-card-header">
+            <div class="day-number">9</div>
+            <div class="day-card-title">
+              <div class="day-card-date">3月13日（金）</div>
+              <div class="day-card-name">ローマ観光3日目 & 帰国フライト</div>
+            </div>
+          </div>
+          <div class="day-card-body">
+            <ul class="schedule-list">
+              <li class="schedule-item">
+                <span class="schedule-time">08:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏟 コロッセオ</div>
+                  <div class="schedule-detail">西暦80年完成の古代ローマの円形闘技場。収容人数5〜8万人。新・世界七不思議のひとつ。入場料€18（フォロ・ロマーノ共通）。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">10:00</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🏛 フォロ・ロマーノ & パラティーノの丘</div>
+                  <div class="schedule-detail">古代ローマの政治・経済・宗教の中心地。コロッセオとの共通チケットで入場可。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">12:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">👄 真実の口</div>
+                  <div class="schedule-detail">映画「ローマの休日」で有名な古代ローマの大理石円盤。「嘘つきは手を噛まれる」伝説あり。無料。</div>
+                  <div class="schedule-tags"><span class="tag tag-sightseeing">観光</span><span class="tag tag-free">無料</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">15:30</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">🚄 テルミニ駅 → フィウミチーノ空港</div>
+                  <div class="schedule-detail">レオナルド・エクスプレス（便名：4644）で空港へ。16:05発 → 16:37着。€14/人。<br>⚠ 乗車前にスマホでチェックイン（有効化）必須！</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">移動</span></div>
+                </div>
+              </li>
+              <li class="schedule-item">
+                <span class="schedule-time">19:50</span>
+                <div class="schedule-content">
+                  <div class="schedule-title">✈ 中国国際航空 CA940 出発</div>
+                  <div class="schedule-detail">ローマ・フィウミチーノ空港 → 北京首都国際空港（翌14日 13:00着）</div>
+                  <div class="schedule-tags"><span class="tag tag-transport">フライト</span></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOTELS ===== -->
+<section id="hotels">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Accommodation</span>
+      <h2 class="section-title">ホテル<span>情報</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="hotel-cards fade-in">
+      <div class="hotel-card">
+        <div class="hotel-card-top" style="background: var(--london);"></div>
+        <div class="hotel-card-body">
+          <div class="hotel-card-city">🇬🇧 London</div>
+          <div class="hotel-card-name">ロンドン市内ホテル</div>
+          <div class="hotel-card-info">
+            📍 ビクトリア駅周辺<br>
+            📅 3月5日〜3月7日（2泊）<br>
+            🛏 2名1室
+          </div>
+          <div class="hotel-card-price">¥37,866（2泊）</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-card-top" style="background: var(--paris);"></div>
+        <div class="hotel-card-body">
+          <div class="hotel-card-city">🇫🇷 Paris</div>
+          <div class="hotel-card-name">パリ市内ホテル</div>
+          <div class="hotel-card-info">
+            📍 サン・ラザール駅近く<br>
+            📅 3月7日〜3月10日（3泊）<br>
+            🛏 2名1室 / WiFi付き
+          </div>
+          <div class="hotel-card-price">¥46,080（3泊）</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-card-top" style="background: var(--venice);"></div>
+        <div class="hotel-card-body">
+          <div class="hotel-card-city">🇮🇹 Venezia</div>
+          <div class="hotel-card-name">Hotel Rialto</div>
+          <div class="hotel-card-info">
+            📍 Riva del Ferro, 5149, Venezia<br>
+            📅 3月10日〜3月11日（1泊）<br>
+            🛏 Economy Room with Semi-Double Bed<br>
+            🔑 予約番号：1681867218<br>
+            🍳 朝食・WiFi付き
+          </div>
+          <div class="hotel-card-price">¥23,618（1泊）</div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-card-top" style="background: var(--rome);"></div>
+        <div class="hotel-card-body">
+          <div class="hotel-card-city">🇮🇹 Roma</div>
+          <div class="hotel-card-name">UNICO Suite - Gruppo BLAM HOTELS</div>
+          <div class="hotel-card-info">
+            📍 Via Principe Eugenio, 106, Roma<br>
+            📅 3月11日〜3月13日（2泊）<br>
+            🛏 2名1室
+          </div>
+          <div class="hotel-card-price">¥48,020（2泊）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLIGHTS ===== -->
+<section id="flights" style="background: linear-gradient(180deg, #f0f4f8 0%, #faf8f5 100%); padding: 4rem 0;">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Flights</span>
+      <h2 class="section-title">フライト<span>情報</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="fade-in">
+      <div class="flight-card">
+        <div class="flight-route">
+          <span class="flight-city">🇯🇵 東京（成田）</span>
+          <div class="flight-arrow"></div>
+          <span class="flight-city">🇬🇧 ロンドン（ヒースロー）</span>
+        </div>
+        <div class="flight-details">
+          <div class="flight-detail"><span class="flight-detail-label">便名</span><span class="flight-detail-value">BA5（JL共同運航）</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">出発</span><span class="flight-detail-value">3/5 13:25</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">到着</span><span class="flight-detail-value">3/5 17:30</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">予約番号</span><span class="flight-detail-value">KCXPXF</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">座席</span><span class="flight-detail-value">31A（優翔）/ 31B（ひかる）</span></div>
+        </div>
+      </div>
+
+      <div class="flight-card" style="margin-top:1rem;">
+        <div class="flight-route">
+          <span class="flight-city">🇫🇷 パリ（オルリー）</span>
+          <div class="flight-arrow"></div>
+          <span class="flight-city">🇮🇹 ベネチア（マルコポーロ）</span>
+        </div>
+        <div class="flight-details">
+          <div class="flight-detail"><span class="flight-detail-label">便名</span><span class="flight-detail-value">EasyJet EJU4010</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">出発</span><span class="flight-detail-value">3/10 11:20</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">到着</span><span class="flight-detail-value">3/10 12:55</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">予約番号</span><span class="flight-detail-value">KBRH4Q5</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">座席</span><span class="flight-detail-value">18C（優翔）/ 18B（ひかる）</span></div>
+        </div>
+      </div>
+
+      <div class="flight-card" style="margin-top:1rem;">
+        <div class="flight-route">
+          <span class="flight-city">🇮🇹 ローマ（フィウミチーノ）</span>
+          <div class="flight-arrow"></div>
+          <span class="flight-city">🇨🇳 北京 → 🇭🇰 香港 → 🇯🇵 東京（成田）</span>
+        </div>
+        <div class="flight-details">
+          <div class="flight-detail"><span class="flight-detail-label">1便目</span><span class="flight-detail-value">Air China CA940（3/13 19:50発）</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">2便目</span><span class="flight-detail-value">Air China CA115（3/14 15:20発）</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">3便目</span><span class="flight-detail-value">Jetstar GK28（3/15 02:00発）</span></div>
+          <div class="flight-detail"><span class="flight-detail-label">成田着</span><span class="flight-detail-value">3/15 07:10</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUDGET ===== -->
+<section id="budget">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Budget</span>
+      <h2 class="section-title">旅行<span>予算</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="budget-section fade-in">
+      <div class="budget-title">💰 費用分担まとめ</div>
+      <div class="budget-grid">
+        <div class="budget-item">
+          <div class="budget-item-label">ホテル合計（ひかる担当）</div>
+          <div class="budget-item-amount">¥155,584</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">航空券合計（優翔担当）</div>
+          <div class="budget-item-amount">¥407,942</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">観光費（優翔担当）</div>
+          <div class="budget-item-amount">¥38,280</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">1人あたりホテル</div>
+          <div class="budget-item-amount">¥77,792</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">1人あたり航空券</div>
+          <div class="budget-item-amount">¥203,971</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">ひかる→優翔 精算</div>
+          <div class="budget-item-amount">¥165,541</div>
+        </div>
+      </div>
+      <div class="budget-total">
+        <div class="budget-total-label">旅行総費用（2名合計）</div>
+        <div class="budget-total-amount">¥601,806</div>
+      </div>
+    </div>
+
+    <!-- Hotel breakdown -->
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-title">🏨 ホテル費用内訳</div>
+        <div class="info-row">
+          <span class="info-label">🇬🇧 ロンドン（2泊）</span>
+          <span class="info-value">¥37,866</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">🇫🇷 パリ（3泊）</span>
+          <span class="info-value">¥46,080</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">🇮🇹 ベネチア（1泊）</span>
+          <span class="info-value">¥23,618</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">🇮🇹 ローマ（2泊）</span>
+          <span class="info-value">¥48,020</span>
+        </div>
+        <div class="info-row" style="font-weight:700;">
+          <span class="info-label">合計</span>
+          <span class="info-value" style="color:var(--gold);">¥155,584</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">✈ 交通費内訳</div>
+        <div class="info-row">
+          <span class="info-label">東京→ロンドン（航空券）</span>
+          <span class="info-value">¥162,600</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ユーロスター（ロンドン→パリ）</span>
+          <span class="info-value">¥31,661</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">パリ→ベネチア（EasyJet）</span>
+          <span class="info-value">¥35,169</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ベネチア→ローマ（高速列車）</span>
+          <span class="info-value">¥13,580</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ローマ→空港（レオナルド急行）</span>
+          <span class="info-value">¥5,152</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">ローマ→東京（航空券）</span>
+          <span class="info-value">¥159,780</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIPS ===== -->
+<section id="tips" style="background: linear-gradient(180deg, #f8f4ef 0%, #faf8f5 100%); padding: 4rem 0;">
+  <div class="section">
+    <div class="section-header fade-in">
+      <span class="section-label">Travel Tips</span>
+      <h2 class="section-title">旅の<span>コツ & 注意事項</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="tips-grid fade-in">
+      <div class="tip-card">
+        <div class="tip-card-icon">🛂</div>
+        <div class="tip-card-title">イギリス入国：UK ETA 必須</div>
+        <div class="tip-card-text">イギリス入国には事前にUK ETAの申請が必要。フランス・イタリアはETIAS延期中のためパスポートのみでOK。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">📱</div>
+        <div class="tip-card-title">eSIM の準備</div>
+        <div class="tip-card-text">海外用eSIMを事前に購入しておくと現地でのデータ通信がスムーズ。ヨーロッパ対応プランを選ぼう。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">💳</div>
+        <div class="tip-card-title">クレジットカード（タッチ決済）</div>
+        <div class="tip-card-text">ヨーロッパではタッチ決済が主流。地下鉄・バスもカードでそのままタッチ乗車できる都市が多い。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🎫</div>
+        <div class="tip-card-title">観光地は事前予約必須</div>
+        <div class="tip-card-text">コロッセオ・バチカン美術館・ルーブル・ベルサイユなど人気スポットは事前オンライン予約が必須。当日券は入手困難な場合も。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🚇</div>
+        <div class="tip-card-title">スリに注意</div>
+        <div class="tip-card-text">ローマ・パリの地下鉄はスリが多い。リュックは前に抱える、貴重品は分散して持つ、混雑時は特に注意。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🛄</div>
+        <div class="tip-card-title">EasyJet の荷物ルール</div>
+        <div class="tip-card-text">EasyJetは機内持ち込み制限が厳しい。預け荷物は事前にオンライン追加が安い。空港で追加すると高額。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🚄</div>
+        <div class="tip-card-title">レオナルド急行のチェックイン</div>
+        <div class="tip-card-text">ローマ→空港のレオナルド急行は乗車前にスマホでチェックイン（有効化）必須！忘れると高額罰金の対象に。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🌊</div>
+        <div class="tip-card-title">ベネチアの高潮（アクア・アルタ）</div>
+        <div class="tip-card-text">3月はまだ高潮の可能性あり。防水の靴か長靴を用意しておくと安心。仮設通路が設置される場合も。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🏛</div>
+        <div class="tip-card-title">宗教施設のドレスコード</div>
+        <div class="tip-card-text">サン・マルコ寺院・サン・ピエトロ大聖堂など宗教施設は肩・膝の露出禁止。スカーフやカーディガンを持参しよう。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🌐</div>
+        <div class="tip-card-title">Visit Japan Web の登録</div>
+        <div class="tip-card-text">帰国時の税関申告はVisit Japan Webで事前登録しておくとスムーズ。QRコードで入国審査も簡略化。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">💊</div>
+        <div class="tip-card-title">海外旅行保険に加入</div>
+        <div class="tip-card-text">万が一の病気・怪我・盗難に備えて海外旅行保険に必ず加入しよう。クレカ付帯保険の内容も確認を。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-icon">🎓</div>
+        <div class="tip-card-title">国際学生証（ISIC）</div>
+        <div class="tip-card-text">国際学生証があると多くの観光地で割引が受けられる。ヨーロッパの美術館・博物館で特に有効。</div>
+      </div>
+    </div>
+
+    <!-- TODO Checklist -->
+    <div style="margin-top: 3rem;">
+      <div class="section-header fade-in">
+        <span class="section-label">Checklist</span>
+        <h3 class="section-title" style="font-size:1.8rem;">出発前<span>チェックリスト</span></h3>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="checklist fade-in">
+        <div class="checklist-item"><span class="checklist-icon">☑</span>UK ETA 申請</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>海外旅行保険加入</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>Visit Japan Web 登録</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>eSIM 予約・設定</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>国際学生証 準備</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>ウエストミンスター寺院 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>大英博物館 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>自然史博物館 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>ベルサイユ宮殿 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>オペラ・ガルニエ 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>ルーブル美術館 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>ATVOバス（ベネチア）予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>サン・マルコ寺院 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>コロッセオ 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>バチカン美術館 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>ネクロポリス 予約</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>Citymapper アプリ（パリ）</div>
+        <div class="checklist-item"><span class="checklist-icon">☑</span>EasyJet オンラインチェックイン</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-title">卒業旅行 with ひかる 🌍</div>
+  <div class="footer-sub">2026年3月5日〜15日　ロンドン・パリ・ベネチア・ローマ</div>
+  <div class="footer-quote">"The world is a book, and those who do not travel read only one page."<br>— Saint Augustine</div>
+  <div style="margin-top:1.5rem; font-size:0.75rem; color:rgba(255,255,255,0.3);">YUTO WADA × HIKARU ABE</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
